@@ -1,0 +1,99 @@
+# Your Personal Reader's Digest
+
+A running record of what you've been reading, what you've found valuable, and a 3D map of how it all connects. Built once, runs forever.
+
+---
+
+## What happens, in plain English
+
+**Every morning at 6 AM**, this system quietly does six things:
+
+1. Searches the web, PubMed, and your configured sources for new material across your three pillars (Techy Surgeon, RevelAi, Clinical).
+2. Removes anything it has shown you before.
+3. Picks the 5 best new items, biased by what you've already starred.
+4. Writes you a one-page reading list and saves it as today's digest.
+5. Adds those 5 items to your library and refreshes the knowledge graph.
+6. Mirrors everything to a Google Sheet on your Drive for mobile access.
+
+**On the 1st of every month at 7 AM**, you get a Monthly Review — a reflective synthesis of the past 30 days: emerging clusters, highlight reel, what you still haven't gotten to. Not a new search. A look back.
+
+**Every time you have ten minutes**, you do three things:
+
+1. Open today's digest. Skim. Click "Open" on what looks interesting.
+2. Mark what you read. Star what stuck with you.
+3. Click "Sync" once — paste the prompt into Cowork — your stars now shape tomorrow's pull.
+
+---
+
+## The two HTML files you ever open
+
+- **`digests/YYYY-MM-DD_daily-digest.html`** — today's reading list. A new one appears every morning.
+- **`visualizations/knowledge-graph.html`** — your 3D knowledge graph. The constellation view.
+
+There's also the **Cowork sidebar companion** (registered as a Live Artifact), which is the quick-glance daily-driver view inside the Cowork app.
+
+---
+
+## The compounding magic
+
+When you star an article, the system makes a note of its concept tags. The next morning's pull *favors* articles on those concepts. Star three articles about bundled payments, and tomorrow's digest tilts toward bundled payments. Star three about AI tooling, and it tilts that way. **You don't have to tell the system what you like — your behavior tells it.**
+
+Read the graph: starred articles glow gold. Connected articles share concepts. Watch clusters densify over weeks.
+
+---
+
+## How to change what gets pulled
+
+Edit one plain-English file: **`interests.md`**. Write what you care about in normal sentences. The scheduled task reads your prose each morning and adjusts. No JSON, no config UI, no toggles.
+
+If you want surgical control over sources or cadence, `config.json` has the knobs. You can ignore it forever and it'll keep working.
+
+---
+
+## What's in this folder
+
+```
+Personal Knowledge Base/
+├── README.md                    ← you are here
+├── CLAUDE.md                    ← rules for any AI session in this folder
+├── interests.md                 ← plain-English: what you read for
+├── config.json                  ← settings (you can ignore this)
+├── library.json                 ← the system's memory (canonical)
+├── library.csv                  ← CSV mirror (uploaded to Google Sheet)
+├── scheduled-task-prompt.md     ← register tasks from this file
+├── digests/                     ← daily HTML digests + monthly reviews
+├── visualizations/              ← knowledge-graph.html (3D) + cowork-companion.html (Cowork sidebar)
+├── reading-notes/               ← auto-generated when you star or rate ≥ 4
+│   └── _archive/                ← monthly snapshots for cluster-evolution math
+├── inbox/                       ← drop articles or PDFs here for manual ingestion
+└── Claude output/               ← scratch artifacts
+```
+
+---
+
+## Mobile access
+
+Your library is mirrored to a Google Sheet on `<your-email@example.com>` Drive:
+**[Personal Reader's Digest — Library](https://docs.google.com/spreadsheets/d/1eddSM-eAZUqCVsNuOntU13l00CIv8TjnMs4g2gDvTP0/edit)**
+
+Open on phone to browse, filter, or sort. View-only is the canonical use — edits flow back via the daily task's reconciliation pass.
+
+---
+
+## Setup status
+
+- [x] Folder scaffolded
+- [x] Google Sheet created on <your-email@example.com> Drive
+- [x] Seed library populated (30 demo entries across three pillars)
+- [x] First daily digest generated
+- [x] 3D knowledge graph artifact built
+- [x] Cowork sidebar companion artifact built
+- [x] Cowork Live Artifact registered
+- [ ] **Daily scheduled task registered** ← needs your approval (see `scheduled-task-prompt.md`)
+- [ ] **Monthly scheduled task registered** ← needs your approval (see `scheduled-task-prompt.md`)
+
+To finish setup: in a fresh Cowork chat, say "create the two scheduled tasks described in `scheduled-task-prompt.md` in `~/Desktop/Active Work/Personal Knowledge Base/`," and approve both.
+
+---
+
+_Maintained by Cowork. If anything breaks, ask Claude: "Check on my Personal Knowledge Base — anything off?"_

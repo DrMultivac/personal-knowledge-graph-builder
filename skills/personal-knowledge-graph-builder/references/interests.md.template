@@ -1,0 +1,68 @@
+# What I'm Reading For
+
+This file is read each morning by the scheduled task. Write in plain English. Update it whenever your interests shift.
+
+---
+
+## The three pillars
+
+I think about my reading life in three pillars. Each pillar gets its own slice of the daily digest.
+
+### 1. Techy Surgeon — health AI industry & practical AI workflows
+
+This is the operator's-seat view of AI in healthcare. I want news, product launches, prompt patterns, agent architecture lessons, FDA decisions on AI/ML devices, big-tech moves in health (Microsoft, Google, OpenAI, Anthropic in clinical settings), AI tooling that clinicians or health systems are actually deploying, and well-reported journalism on how AI is reshaping medicine.
+
+I do **not** want pure academic ML literature unless it directly informs how an operator should think or build. Save the math-heavy preprints for someone else.
+
+**Examples of what I want:**
+- A health system deploying ambient scribes at scale, with operational lessons
+- A new agentic framework that changes how I'd architect a clinical workflow
+- A regulatory decision (FDA, CMS, ONC) that changes how AI ships in healthcare
+- A piece of long-form journalism on AI in medicine that an executive should read
+
+### 2. RevelAi — value-based care, health policy, MSK
+
+This is the company lens. I want anything that affects RevelAi's market: CMS Innovation Center rulemaking, TEAM model implementation news, BPCI-A / CJR / OCM updates, MSK care coordination evidence, post-acute care economics, ASC / orthopedic practice consolidation, and applied AI specifically in MSK / orthopedics / care coordination contexts.
+
+**Examples of what I want:**
+- CMS proposed rule changes for TEAM
+- Health system bundled-payment results (positive or negative)
+- Acquisitions in the MSK ASC space
+- Evidence on care coordination ROI
+
+### 3. Clinical — practicing surgeon updates, ortho practice news
+
+This is the keep-me-current-as-a-surgeon pillar. I want practice-relevant updates — new device approvals, surgical technique modifications backed by evidence, health system news that affects orthopedic practice, payer policy changes affecting reimbursement, and anything an ortho trauma surgeon should know to do the job well.
+
+I do **not** want academic literature for OITE/boards — that goes in a separate knowledge base entirely.
+
+**Examples of what I want:**
+- FDA clearance of a new fixation device with clinical implications
+- Payer policy changes affecting common ortho procedures
+- Major specialty society guideline updates
+- Big malpractice / safety stories ortho surgeons should know
+
+---
+
+## What I don't want anywhere in this digest
+
+- Academic preprints with no clear operator implication
+- Generic AI hype with no healthcare angle
+- US political news unless it directly affects healthcare policy
+- Anything I've already seen — dedupe aggressively
+
+---
+
+## How to tilt the pull
+
+If I notice the digest drifting wrong, I'll edit this file. I might say things like:
+
+> "More on agent architecture, less on prompt-engineering tutorials."
+> "Heavier on CMS TEAM, lighter on Medicare Advantage in general."
+> "Quiet on ortho devices for the next month — too noisy."
+
+The scheduled task should re-read this file every morning and let the prose shape the queries.
+
+---
+
+_Last updated: 2026-05-17_

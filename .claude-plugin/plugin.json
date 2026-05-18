@@ -1,0 +1,12 @@
+{
+  "name": "personal-knowledge-graph-builder",
+  "version": "0.1.0",
+  "description": "Build compounding Reader's Digest knowledge bases in Claude Cowork — folder scaffold, Google Sheet mirror on your Drive, 3D interactive knowledge graph artifact, Cowork sidebar companion, and scheduled tasks. Uses PubMed MCP, WebSearch, and Google Drive with grounding rules derived from real build failures.",
+  "author": {
+    "name": "Christian Pean"
+  },
+  "homepage": "https://github.com/<your-github-username>/personal-knowledge-graph-builder",
+  "repository": "https://github.com/<your-github-username>/personal-knowledge-graph-builder",
+  "keywords": ["knowledge-graph", "reader-digest", "compounding-context", "research-curation", "pubmed", "literature-review", "scheduled-tasks", "google-sheets", "cowork"],
+  "license": "MIT"
+}

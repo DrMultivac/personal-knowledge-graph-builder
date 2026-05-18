@@ -1,0 +1,107 @@
+{
+  "version": "2.0",
+  "owner": "<your-email@example.com>",
+  "source_of_truth": {
+    "type": "google_sheet",
+    "sheet_id": "<your-sheet-id>",
+    "title": "Personal Reader's Digest \u2014 Library (REAL DATA)",
+    "url": "https://docs.google.com/spreadsheets/d/<your-sheet-id>/edit",
+    "drive_mcp_prefix": "<your-drive-mcp-prefix>__",
+    "previous_sheet_id_to_delete": "1eddSM-eAZUqCVsNuOntU13l00CIv8TjnMs4g2gDvTP0",
+    "note": "Sheet ID changed when real data replaced seed demo. Old Sheet (fake data) should be deleted manually from Drive."
+  },
+  "local_cache": {
+    "library_path": "<workspace-root>/<your-kb-name>/library.json",
+    "csv_path": "<workspace-root>/<your-kb-name>/library.csv",
+    "refresh_strategy": "daily_via_scheduled_task"
+  },
+  "schedule": {
+    "daily_pull_cron": "0 6 * * *",
+    "monthly_review_cron": "0 7 1 * *",
+    "timezone_note": "local time, evaluated by scheduled task"
+  },
+  "pillars": [
+    {
+      "id": "techy-surgeon",
+      "label": "Techy Surgeon",
+      "color": "#3FA9A0",
+      "weight": 1.0,
+      "queries": [
+        "ambient AI clinical documentation deployment",
+        "FDA AI medical device clearance",
+        "generative AI healthcare workflow",
+        "agentic AI clinical",
+        "Epic Microsoft Google AI healthcare",
+        "Anthropic OpenAI healthcare",
+        "AI scribe physician burnout"
+      ],
+      "sources": [
+        "web_search",
+        "rss"
+      ],
+      "items_per_run": 2
+    },
+    {
+      "id": "revelai",
+      "label": "RevelAi",
+      "color": "#6B5B95",
+      "weight": 1.0,
+      "queries": [
+        "CMS TEAM model orthopedic",
+        "bundled payment outcomes MSK",
+        "BPCI-A results",
+        "CMMI innovation center model",
+        "MSK care coordination value-based",
+        "post-acute care orthopedic outcomes",
+        "ASC orthopedic consolidation",
+        "Medicare physician fee schedule orthopedic"
+      ],
+      "sources": [
+        "web_search",
+        "cms_federal_register",
+        "pubmed"
+      ],
+      "items_per_run": 2
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical",
+      "color": "#C4634A",
+      "weight": 1.0,
+      "queries": [
+        "FDA orthopedic device clearance",
+        "AAOS guideline update",
+        "orthopedic payer policy change",
+        "orthopedic trauma practice update"
+      ],
+      "sources": [
+        "web_search",
+        "fda_510k",
+        "aaos"
+      ],
+      "items_per_run": 1
+    }
+  ],
+  "lookback_days": 7,
+  "items_per_run_total": 5,
+  "max_library_size": 2000,
+  "dedupe_strategy": "doi_then_normalized_title",
+  "summary_length_sentences": 3,
+  "compounding": {
+    "enabled": true,
+    "weighted_concepts_decay_per_week": 0.05,
+    "star_boost": 1.0,
+    "five_star_boost": 2.0,
+    "note_added_boost": 0.5
+  },
+  "academic_separation": {
+    "enabled": true,
+    "academic_kb_path": "<workspace-root>/<your-kb-name>/",
+    "rule": "Route academic / OITE / boards-relevant primary literature to the academic KB instead of this one."
+  },
+  "reading_notes": {
+    "auto_generate": true,
+    "trigger": "rating >= 4 OR starred == true",
+    "path_template": "<workspace-root>/<your-kb-name>/reading-notes/{date}_{slug}.md"
+  }
+}

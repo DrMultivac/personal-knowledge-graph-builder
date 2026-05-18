@@ -1,0 +1,97 @@
+# Personal Knowledge Base — Conventions (v2)
+
+This folder is Christian's personal Reader's Digest + knowledge graph. Any Claude session operating in this folder should comply by default.
+
+---
+
+## What this folder is
+
+A compounding research environment with five components:
+
+1. **A daily digest** — auto-generated each morning at 6 AM. Saved as HTML in `/digests/`.
+2. **A monthly review** — auto-generated on the 1st of each month. Saved as HTML in `/digests/`.
+3. **A 3D knowledge graph** — `/visualizations/knowledge-graph.html`. The wow piece.
+4. **A Cowork sidebar companion** — `/visualizations/cowork-companion.html`. Quick daily-driver.
+5. **A library** — `library.json` (local source of truth) mirrored to a Google Sheet for mobile access.
+
+The user interacts entirely through HTML files and one plain-English file (`interests.md`). The JSON files are storage; the user should never need to edit them by hand.
+
+---
+
+## Architecture — single source of truth + mirror
+
+```
+SCHEDULED TASK (6am daily)
+  ↓
+  searches → scores → appends to library.json (canonical)
+  ↓
+  regenerates Google Sheet (mobile mirror)
+  ↓
+  refreshes embedded data in both visualization HTMLs
+
+USER MUTATIONS (star, rate, note via artifact UI)
+  ↓
+  localStorage in artifact (immediate)
+  ↓
+  user clicks "Sync" → paste-ready prompt → Cowork chat
+  ↓
+  Cowork applies mutations to library.json
+  ↓
+  next scheduled run sees new weighted_concepts → tomorrow's digest is more aligned
+```
+
+**Sheet ID:** `1eddSM-eAZUqCVsNuOntU13l00CIv8TjnMs4g2gDvTP0`
+**Sheet URL:** https://docs.google.com/spreadsheets/d/1eddSM-eAZUqCVsNuOntU13l00CIv8TjnMs4g2gDvTP0/edit
+
+---
+
+## The three pillars
+
+Articles in this library are tagged with exactly one `pillar`:
+
+- **`techy-surgeon`** — health AI industry news, practical AI workflows, applied AI/policy from the operator's seat. NOT academic literature.
+- **`revelai`** — value-based care, health policy, payment models (TEAM/BPCI/CJR), MSK care coordination, applied AI in VBC.
+- **`clinical`** — practicing surgeon clinical updates, orthopedic practice news, health system clinical ops. NOT OITE / boards material — that's a separate KB.
+
+---
+
+## The compounding mechanism
+
+When Christian stars an article (or rates it ≥4), the artifact increments `library.weighted_concepts[tag]` for each of its tags. The next scheduled run uses this map to score new candidates — higher-weighted tags mean tomorrow's digest is more aligned. Over weeks, the system learns true interests without taxonomy work.
+
+Reading notes are auto-generated for any starred or rated-4+ article: `/reading-notes/YYYY-MM-DD_slug.md`.
+
+---
+
+## File responsibilities
+
+| File | Writer | Reader |
+|---|---|---|
+| `interests.md` | Christian (plain English) | Daily scheduled task (LLM reads prose) |
+| `config.json` | Christian or scheduled task | Both scheduled tasks |
+| `library.json` | Daily task (append) + sync prompt (mutations) | All consumers — source of truth |
+| `library.csv` | Daily task (regenerated) | Sheet upload step |
+| Google Sheet | Daily task (regenerates) | Mobile viewing |
+| `digests/YYYY-MM-DD_daily-digest.html` | Daily task | Christian |
+| `digests/YYYY-MM_monthly-review.html` | Monthly task | Christian |
+| `visualizations/knowledge-graph.html` | Build script + daily task (refreshes embed) | Christian, browser |
+| `visualizations/cowork-companion.html` | Build script + daily task (refreshes embed) | Christian, Cowork sidebar |
+| `reading-notes/*.md` | Daily task (auto-gen for starred/4+) + Christian | Christian |
+| `reading-notes/_archive/YYYY-MM_monthly-snapshot.json` | Monthly task | Next month's task |
+
+---
+
+## Hard rules for any Claude session in this folder
+
+1. **Never fabricate citations.** If a source returns nothing, log "no new items." Do not invent PMIDs, DOIs, authors, URLs.
+2. **Tag confidence on every summary.** "Single-center retrospective," "preliminary," etc.
+3. **Pillar assignment is exclusive.** One article, one pillar.
+4. **Tags are kebab-case, single concept.** Reuse existing tags before inventing new ones.
+5. **Never auto-delete library entries.** Christian removes explicitly.
+6. **Respect academic separation.** Route OITE/boards/academic-primary candidates to the Academic Orthopedic KB, not here.
+7. **Source of truth is library.json.** The Sheet is a mirror. If they disagree, library.json wins.
+8. **Honor the parent CLAUDE.md.** Orphan artifacts go to `/Personal Knowledge Base/Claude output/` with timestamped slugs.
+
+---
+
+_Last updated: 2026-05-17_
