@@ -1,0 +1,8 @@
+{
+  "name": "personal-knowledge-graph-builder",
+  "version": "0.2.0",
+  "description": "Build compounding Reader's Digest knowledge bases in Claude Cowork — folder scaffold, Google Sheet mirror, 3D interactive knowledge graph artifact, and Cowork sidebar companion.",
+  "author": {
+    "name": "Christian Pean"
+  }
+}
